@@ -4,6 +4,7 @@ import 'package:flutter_application_1/screens.dart/attendance_screen.dart';
 import 'package:flutter_application_1/screens.dart/classes_screen.dart';
 import 'package:flutter_application_1/screens.dart/todo_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class MainScreen extends StatefulWidget{
   final List<ClassModel> classes;
@@ -30,18 +31,18 @@ class _MainScreenState extends State<MainScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // ✅✅✅ CREATE THE PAGES LIST HERE - INSIDE BUILD METHOD ✅✅✅
+   
     final List<Map<String, Object>> pages = [
       {
         'page': const AttendanceScreen(),
         'title': 'Attendance',
       },
       {
-        'page': ClassesScreen(classList: widget.classes), // ✅ Now widget works!
+        'page': ClassesScreen(classList: widget.classes), 
         'title': 'Classes',
       },
       {
-        'page': TodoScreen(todosList: widget.todos), // ✅ Now widget works!
+        'page': TodoScreen(todosList: widget.todos), 
         'title': 'To-Do List',
       },
     ];
@@ -51,7 +52,10 @@ class _MainScreenState extends State<MainScreen> {
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Swim Coach App'),
+            Text('Swim Coach App',
+            style: GoogleFonts.pacifico(
+              fontSize: 24,
+             ),),
             Text(
               pages[_selectedIndex]['title'] as String,
               style: const TextStyle(fontSize: 14),

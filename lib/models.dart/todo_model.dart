@@ -11,7 +11,7 @@ class Todo {
     required this.title,
     required this.completed,
     DateTime? date,
-  })  : id = const Uuid().v4(),
+  })  : id = id ?? const Uuid().v4(),
         date = date ?? DateTime.now();
   
   Map<String, Object?> get todoMap {

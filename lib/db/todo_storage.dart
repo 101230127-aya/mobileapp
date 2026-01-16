@@ -1,7 +1,6 @@
 import 'package:flutter_application_1/db/app_database.dart';
 import 'package:flutter_application_1/models.dart/todo_model.dart';
 
-// Insert a new todo
 void insertTodo(Todo todo) async {
   AppDatabase database = AppDatabase();
   final db = await database.getDatabase();
@@ -9,7 +8,6 @@ void insertTodo(Todo todo) async {
   await db.insert('todos', todo.todoMap);
 }
 
-// Load all todos from database
 Future<List<Todo>> loadTodos() async {
   AppDatabase database = AppDatabase();
   final db = await database.getDatabase();
@@ -28,7 +26,6 @@ Future<List<Todo>> loadTodos() async {
   return resultList;
 }
 
-// Delete a todo
 void deleteTodo(Todo todo) async {
   AppDatabase database = AppDatabase();
   final db = await database.getDatabase();
@@ -36,7 +33,6 @@ void deleteTodo(Todo todo) async {
   await db.delete('todos', where: 'id = ?', whereArgs: [todo.id]);
 }
 
-// Update todo completion status
 void updateTodo(Todo todo) async {
   AppDatabase database = AppDatabase();
   final db = await database.getDatabase();

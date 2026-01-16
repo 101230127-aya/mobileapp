@@ -26,24 +26,23 @@ class _StudentsScreenState extends State<StudentsScreen> {
     super.initState();
     _loadStudents();
   }
-    void _loadStudents() async {
+
+  void _loadStudents() async {
     final loadedStudents = await loadStudents(widget.classId);
     setState(() {
       students = loadedStudents;
     });
   }
-    // Add new student
+  
   void _addStudent(String name, Strength strength) async {
-  // Create a temporary student with id = 0
+  
   StudentModel tempStudent = StudentModel(
     id: 0,
     name: name,
     strength: strength,
     classId: widget.classId,
   );
-  // Insert into database and get the real id
   int insertedId = await insertStudent(tempStudent);
-  // Create the FINAL student with the real database ID
   StudentModel newStudent = StudentModel(
     id: insertedId,
     name: name,
@@ -51,21 +50,35 @@ class _StudentsScreenState extends State<StudentsScreen> {
     classId: widget.classId,
   );
   setState(() {
-    students.add(newStudent); // Add the student with correct ID
+    students.add(newStudent); 
   });
 }
 
-   // Delete student
+
   void _deleteStudent(StudentModel student) async {
+    int index = students.indexOf(student);
     setState(() {
       students.removeWhere((s) => s.id == student.id);
     });
-
-    // Delete from database
     deleteStudent(student);
+    ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text('${student.name} deleted'),
+      duration: Duration(seconds: 3),
+      action: SnackBarAction(
+        label: 'Undo',
+        onPressed: () {
+          setState(() {
+            students.insert(index, student);
+          });
+          insertStudent(student);
+        },
+      ),
+    ),
+  );
   }
 
-  // 🔹 FILTERED LIST (DERIVED DATA)
+ 
   List<StudentModel> get filteredStudents {
     if (selectedFilter == StrengthFilter.all) {
       return students;
@@ -75,7 +88,6 @@ class _StudentsScreenState extends State<StudentsScreen> {
     }).toList();
   }
 
-  // 🔹 COLOR BASED ON STRENGTH
   Color strengthColor(Strength strength) {
     switch (strength) {
       case Strength.weak:
@@ -86,6 +98,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
         return Colors.green.shade400;
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -104,7 +117,6 @@ class _StudentsScreenState extends State<StudentsScreen> {
         ],
       ),
 
-      // ✅ FILTER DRAWER WITH SWITCHES
       endDrawer: Drawer(
         child: Column(
           children: [
@@ -133,13 +145,15 @@ class _StudentsScreenState extends State<StudentsScreen> {
           : ListView.builder(
               itemCount: filteredStudents.length,
               itemBuilder: (context, index) {
-                final currentStudent = filteredStudents[index];
+            
+            final currentStudent = filteredStudents[index];
 
           return Dismissible(
             key: ValueKey(currentStudent.id),
             direction: DismissDirection.endToStart,
-            onDismissed: (_) {
-              _deleteStudent(currentStudent);
+            confirmDismiss: (direction) async {
+            _deleteStudent(currentStudent);
+            return true;
             },
 
             background: Container(
@@ -187,7 +201,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
     );
   }
 
-  // 🟢 FILTER SWITCH (BUTTON-ONLY INTERACTION)
+
   Widget _filterSwitch(String title, StrengthFilter filter) {
     return ListTile(
       title: Text(title),

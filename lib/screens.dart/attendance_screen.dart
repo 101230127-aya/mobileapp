@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/db/attendance_storage.dart';
 import 'package:flutter_application_1/theme_controller.dart';
+import  'package:google_fonts/google_fonts.dart';
 
 class AttendanceScreen extends StatefulWidget {
   const AttendanceScreen({super.key});
@@ -17,15 +18,11 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   @override
   void initState() {
     super.initState();
-
-    // Initialize attendance list: 0 = future/not decided, 1 = attended, -1 = absent
     attendance = List.generate(daysInMonth, (index) => 0);
-
-    // Get today index (0-based)
     todayIndex = DateTime.now().day - 1;
-
     _loadAttendance();
   }
+
   void _loadAttendance() async {
     final savedData = await loadAttendance();
     final now = DateTime.now();
@@ -37,24 +34,21 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
       if (savedData.containsKey(dateKey)) {
         attendance[i] = savedData[dateKey]!;
       } else if (i < todayIndex) {
-        attendance[i] = -1; // Past days are red
+        attendance[i] = -1; 
       } else {
-        attendance[i] = 0; // Future days are grey
+        attendance[i] = 0; 
       }
     }
-
     setState(() {});
   }
+
   void markAttendance(int index) {
    if (index == todayIndex && attendance[index] == 0) {
       final now = DateTime.now();
       final dateKey = formatDate(DateTime(now.year, now.month, index + 1));
-
       setState(() {
-        attendance[index] = 1; // Mark today as attended
+        attendance[index] = 1;
       });
-
-      // Save to database
       saveAttendance(dateKey, 1);
     }
   }
@@ -107,7 +101,6 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         children: [
           const SizedBox(height: 10),
 
-          // Month title
           Text(
             '${_monthName(DateTime.now().month)} ${DateTime.now().year}',
             style: const TextStyle(
@@ -117,7 +110,6 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
           ),
           const SizedBox(height: 10),
 
-          // Grid of days
           Expanded(
             child: Padding(
               padding: const EdgeInsets.all(10),

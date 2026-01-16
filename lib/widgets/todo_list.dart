@@ -5,13 +5,13 @@ import 'todo_item.dart';
 class TodoList extends StatelessWidget {
   final List<Todo> todos;
   final Function(Todo) onToggleTodo;
-  final Function(Todo) onDeleteTodo;// ✅ Add this
+  final Function(Todo) onDeleteTodo;
 
   const TodoList({
     super.key,
     required this.todos,
     required this.onToggleTodo,
-    required this.onDeleteTodo, // ✅ Add this
+    required this.onDeleteTodo, 
   });
 
   @override
@@ -23,7 +23,7 @@ class TodoList extends StatelessWidget {
           key: ValueKey(todos[index].id),
           direction: DismissDirection.endToStart,
           onDismissed: (_) {
-            onDeleteTodo(todos[index]); // ✅ Call delete
+            onDeleteTodo(todos[index]); 
           },
           background: Container(
             color: Colors.red,

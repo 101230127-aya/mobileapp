@@ -18,32 +18,46 @@ const ClassesScreen({
 class _ClassesScreenState extends State<ClassesScreen> {
 
 void _addClass(String name, ClassType type) async {
-  // Create a temporary class with id = 0
+
   ClassModel tempClass = ClassModel(
     id: 0,
     name: name,
     type: type,
   );
-  // Insert into database and get the real id
+
   int insertedId = await insertClass(tempClass);
-  // Create the FINAL class with the real database ID
+ 
   ClassModel newClass = ClassModel(
     id: insertedId,
     name: name,
     type: type,
   );
   setState(() {
-    widget.classList.add(newClass); // Add the class with correct ID
+    widget.classList.add(newClass); 
   });
 }
 
   void _deleteClass(ClassModel classModel) async {
+    int index = widget.classList.indexOf(classModel);
     setState(() {
-      widget.classList.remove(classModel);
+      widget.classList.removeAt(index);
     });
-
-    // Delete from database
     deleteClass(classModel);
+    ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text('${classModel.name}" deleted'),
+      duration: Duration(seconds: 3),
+      action: SnackBarAction(
+        label: 'Undo',
+        onPressed: () {
+          setState(() {
+            widget.classList.insert(index, classModel);
+          });
+          insertClass(classModel);
+        },
+      ),
+    ),
+  );
   }
 
 @override 
@@ -61,15 +75,17 @@ Widget build(BuildContext context) {
       return Dismissible( 
       key: ValueKey(currentClass.id),
       direction: DismissDirection.endToStart, 
-      onDismissed: (direction) {
-        deleteClass(currentClass);
-      }, 
+      confirmDismiss: (direction) async {
+      _deleteClass(currentClass);
+      return true; 
+      },
       background: Container( 
       color: Colors.red, 
       alignment: Alignment.centerRight, 
       padding: const EdgeInsets.symmetric(horizontal: 20), 
       child: const Icon(Icons.delete, color: Colors.white),
       ), 
+      
       child: InkWell(
         onTap: () { 
           Navigator.of(context).push( 

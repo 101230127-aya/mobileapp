@@ -21,7 +21,7 @@ class ClassModel {
 
    Map<String, Object?> get classMap {
     return {
-      'id': id == 0 ? null : id, // Auto-increment if id is 0
+      'id': id == 0 ? null : id, 
       'name': name,
       'type': type.name,
     };

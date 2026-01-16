@@ -1,7 +1,6 @@
 import 'package:flutter_application_1/db/app_database.dart';
 import 'package:flutter_application_1/models.dart/student_model.dart';
 
-// Insert a new student
 Future<int> insertStudent(StudentModel student) async {
   AppDatabase database = AppDatabase();
   final db = await database.getDatabase();
@@ -9,7 +8,6 @@ Future<int> insertStudent(StudentModel student) async {
   return await db.insert('students', student.studentMap);
 }
 
-// Load students for a specific class
 Future<List<StudentModel>> loadStudents(int classId) async {
   AppDatabase database = AppDatabase();
   final db = await database.getDatabase();
@@ -32,7 +30,7 @@ Future<List<StudentModel>> loadStudents(int classId) async {
   return resultList;
 }
 
-// Delete a student
+
 void deleteStudent(StudentModel student) async {
   AppDatabase database = AppDatabase();
   final db = await database.getDatabase();

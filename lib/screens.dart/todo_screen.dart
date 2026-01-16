@@ -17,38 +17,31 @@ class TodoScreen extends StatefulWidget {
 }
 
 class _TodoScreenState extends State<TodoScreen> {
+
   void _addTodo(String title) {
     Todo newTodo = Todo(
       title: title,
       completed: false,
     );
-
     setState(() {
       widget.todosList.add(newTodo);
-
-      // Sort: incomplete tasks first
       widget.todosList.sort((a, b) {
         if (a.completed == b.completed) return 0;
         return a.completed ? 1 : -1;
       });
     });
-
-    // Insert into database
     insertTodo(newTodo);
   }
+
 
   void _toggleTodo(Todo todo) {
     setState(() {
       todo.completed = !todo.completed;
-
-      // Sort: incomplete tasks first
       widget.todosList.sort((a, b) {
         if (a.completed == b.completed) return 0;
         return a.completed ? 1 : -1;
       });
     });
-
-    // Update in database
     updateTodo(todo);
   }
 
@@ -56,8 +49,6 @@ class _TodoScreenState extends State<TodoScreen> {
     setState(() {
       widget.todosList.remove(todo);
     });
-
-    // Delete from database
     deleteTodo(todo);
   }
 

@@ -18,9 +18,10 @@ class StudentModel {
     required this.strength,
     required this.classId,
   });
+  
   Map<String, Object?> get studentMap {
     return {
-      'id': id == 0 ? null : id, // Auto-increment if id is 0
+      'id': id == 0 ? null : id, 
       'name': name,
       'strength': strength.name,
       'classId': classId,
